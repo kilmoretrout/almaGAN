@@ -141,7 +141,7 @@ python scripts/export_inference_weights.py --in_dir cgs_output --out_dir cgs_out
 
 Many thanks to the 1,671 photographers who contributed to dataset `v0.1` (`ffhqcc_v0.1`) by entering their work into the Public Domain (`CC0-1.0`, `PDM-1.0`) and Creative Commons Attribution (`CC-BY`) domains — see the complete author credits in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) and dataset/code release history in [CHANGELOG.md](CHANGELOG.md). If you like this software / have found it useful in your own projects, please contribute to my work and causes I care about through:
 
-[buymeacoffee.com/kilgoretrout]
+[BuyMeACoffee](buymeacoffee.com/kilgoretrout)
 
 Monero: 44TDUeD6YYucSRPju7WjZEVsqBJcCUkc4VbzqWzQsDfNTifBvdj7DKnfjB5Mh8JFNwb1WVfHRKhYGC4DkhcYoiuqEHXDEpx
 
