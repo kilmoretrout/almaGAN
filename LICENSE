@@ -1,8 +1,8 @@
-AlmaGAN OpenRAIL-M / OpenRAIL-S License
+AlmaGAN OpenRAIL-M / OpenRAIL-S ShareAlike License
 Version 1.0 (December 2026)
 
-Based on the Apache License, Version 2.0, and the Responsible AI License (RAIL)
-framework (BigScience / CreativeML OpenRAIL-M).
+Based on ShareAlike / Copyleft principles (CC BY-SA 4.0 / GNU GPLv3 / AGPLv3)
+and the Responsible AI License (RAIL) framework (BigScience / CreativeML OpenRAIL-M).
 
 ================================================================================
 SECTION I: PREAMBLE
@@ -41,14 +41,15 @@ SECTION II: DEFINITIONS
    granted by this License.
 
 ================================================================================
-SECTION III: INTELLECTUAL PROPERTY RIGHTS (APACHE-2.0 STYLE GRANT)
+SECTION III: INTELLECTUAL PROPERTY RIGHTS (SHARE-ALIKE GRANT)
 ================================================================================
 
 1. Grant of Copyright License.
-   Subject to the terms and conditions of this License (including Attachment A),
-   each Contributor hereby grants to You a perpetual, worldwide, non-exclusive,
-   no-charge, royalty-free, irrevocable copyright license to reproduce, prepare
-   Derivatives of, publicly display, publicly perform, sublicense, and
+   Subject to the terms and conditions of this License (including the
+   ShareAlike obligations in Section IV and the use-based restrictions in
+   Attachment A), each Contributor hereby grants to You a perpetual, worldwide,
+   non-exclusive, no-charge, royalty-free, irrevocable copyright license to
+   reproduce, prepare Derivatives of, publicly display, publicly perform, and
    distribute the Software, Model, and Derivatives in Source or Object form,
    for both commercial and non-commercial creative, research, and software
    development purposes.
@@ -66,30 +67,48 @@ SECTION III: INTELLECTUAL PROPERTY RIGHTS (APACHE-2.0 STYLE GRANT)
    any patent licenses granted to You under this License shall terminate as of
    the date such litigation is filed.
 
-3. Rights in Output.
+3. Rights in Output (No ShareAlike on Generated Creative Assets).
    Licensor claims no copyright ownership over Output You generate using the
-   Software or Model. You are free to use, publish, and commercialize Output in
+   Software or Model. Output is NOT subject to the ShareAlike obligations of
+   Section IV(b). You are free to use, publish, and commercialize Output in
    creative works (such as video games, films, animations, illustrations, and
-   3D assets), provided that Your use of the Software, Model, Derivatives, and
-   Output complies with Attachment A and applicable third-party licenses (see
-   THIRD_PARTY_LICENSES.md).
+   3D assets) under any license You choose, provided that Your use of the
+   Software, Model, Derivatives, and Output complies with Attachment A and
+   applicable third-party licenses (see THIRD_PARTY_LICENSES.md).
 
 ================================================================================
-SECTION IV: REDISTRIBUTION & FLOW-DOWN CONDITIONS
+SECTION IV: REDISTRIBUTION, SHARE-ALIKE & FLOW-DOWN CONDITIONS
 ================================================================================
 
-You may reproduce and distribute copies of the Software, Model, or Derivatives
-thereof in any medium, with or without modifications, provided that You meet
-ALL of the following conditions:
+You may reproduce, modify, and distribute copies of the Software, Model, or
+Derivatives thereof in any medium, provided that You meet ALL of the following
+conditions:
 
-(a) You must provide any other recipients of the Software, Model, or
-    Derivatives with a copy of this License, including Attachment A;
-(b) You must ensure that any Derivatives of the Software or Model remain
-    subject to use-based restrictions at least as protective as Attachment A;
-(c) You must cause any modified source files to carry prominent notices stating
-    that You changed the files; and
-(d) You must retain all copyright, patent, trademark, and attribution notices
-    from the Source form of the Software and Model.
+(a) License Copy & Attribution:
+    You must provide any other recipients of the Software, Model, or
+    Derivatives with a copy of this License (including Attachment A), and
+    retain all copyright, patent, trademark, and attribution notices (including
+    ACKNOWLEDGEMENTS.md and THIRD_PARTY_LICENSES.md).
+
+(b) ShareAlike (Copyleft) for Software & Model Derivatives:
+    If You distribute, publicly release, or make publicly accessible over a
+    network (including via an API or hosted web service) any Derivatives of
+    the Software or Model — including modified source code, shaders, baking
+    pipelines, or fine-tuned, distilled, quantized, or retrained model weights
+    — You MUST license and distribute the complete corresponding Source code
+    and/or Model weights of those Derivatives under this exact same License
+    (including both this ShareAlike requirement and Attachment A). You may not
+    impose any additional restrictions that limit recipients from exercising
+    the rights granted herein.
+
+(c) Change Notices:
+    You must cause any modified source files or model cards to carry prominent
+    notices stating that You changed the files and the date of modification.
+
+(d) No Additional Restrictions:
+    You may not sublicense or re-license the Software, Model, or Derivatives
+    under proprietary or more restrictive terms that conflict with Section IV
+    or weaken Attachment A.
 
 ================================================================================
 SECTION V: DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY

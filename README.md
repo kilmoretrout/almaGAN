@@ -3,8 +3,8 @@
 **3D-Aware Canonical Gaussian Splatting Face GAN (Pose + 4D Expression Conditioned), AdaIN 1024/2048 Super-Resolution Head, and SOMA-X 2K PBR Head Baker.**
 
 > [!IMPORTANT]
-> **Responsible AI License (No Surveillance / No Facial Recognition):**
-> AlmaGAN is released under the **AlmaGAN OpenRAIL-M / OpenRAIL-S License** ([LICENSE](LICENSE)) — an Apache 2.0-style permissive license for commercial and non-commercial creative works (games, films, VFX, 3D art, research) that **strictly prohibits** use of the code, weights, derivatives, or outputs for surveillance, facial recognition, biometric identification, or non-consensual likeness synthesis.
+> **Responsible AI ShareAlike License (ShareAlike + No Surveillance / No Facial Recognition):**
+> AlmaGAN is released under the **AlmaGAN OpenRAIL-M / OpenRAIL-S ShareAlike License** ([LICENSE](LICENSE)) — commercial and non-commercial creative works (games, films, VFX, 3D art, research) are permitted and **generated Outputs are NOT ShareAlike**, while any modified or fine-tuned **Software or Model Derivatives** (including hosted network services) must be shared back under this same ShareAlike license, and **Attachment A strictly prohibits** surveillance, facial recognition, biometric identification, and non-consensual likeness synthesis.
 
 ---
 
@@ -82,10 +82,16 @@ python scripts/visualize_sr.py --mode scroll --live
 
 ## Training
 
+### Training Dataset (`kilmoretrout/ffhq_cc`)
+The cleaned Creative Commons / Public Domain portrait & 3D pose dataset (`3,181` aligned `1024×1024` PNGs + paired `4×4` camera pose `.txt` files + `attribution_ledger.csv`) is hosted on Hugging Face Hub at **[`kilmoretrout/ffhq_cc`](https://huggingface.co/datasets/kilmoretrout/ffhq_cc)**:
+```bash
+hf download kilmoretrout/ffhq_cc --repo-type dataset --local-dir ./datasets/ffhq_cc
+```
+
 ### Stage 1: CGS-GAN (512×512, Pose + 4D Expression Conditioned)
 ```bash
 python training/train_cgs_gan.py \
-    --data_dir /path/to/aligned_faces \
+    --data_dir ./datasets/ffhq_cc \
     --output_dir cgs_output \
     --tex_res 512 \
     --pose_cond --expr_cond \
@@ -98,7 +104,7 @@ python training/train_cgs_gan.py \
   ```bash
   python training/train_sr_head.py \
       --cgs_ckpt cgs_output/cgs_checkpoint_pose_expr.pt \
-      --data_dir /path/to/hr_faces_1024 \
+      --data_dir ./datasets/ffhq_cc \
       --target_res 1024 \
       --batch_size 2 --grad_accum 4 --grad_checkpoint \
       --epochs 40
@@ -134,12 +140,13 @@ python scripts/export_inference_weights.py --in_dir cgs_output --out_dir cgs_out
 
 ## Licensing & Creative Use
 
-- **AlmaGAN Code & Weights**: [AlmaGAN OpenRAIL-M / OpenRAIL-S](LICENSE) — permissive for commercial and non-commercial creative works (games, films, VFX, 3D art), with binding restrictions prohibiting surveillance, facial recognition, biometric identification, and non-consensual likeness synthesis.
+- **AlmaGAN Code & Weights**: [AlmaGAN OpenRAIL-M / OpenRAIL-S ShareAlike License](LICENSE) — commercial and non-commercial creative use is permitted and **generated Outputs (meshes, textures, renders) are free of ShareAlike**, while modified or fine-tuned **Software & Model Derivatives** (including hosted APIs/services) must be shared under the same ShareAlike license, with binding Attachment A restrictions prohibiting surveillance, facial recognition, biometric identification, and non-consensual likeness synthesis.
+- **Training Dataset (`kilmoretrout/ffhq_cc`)**: Compilation and 3D pose annotations licensed under **CC BY-SA 4.0** (underlying Flickr photos retain their original permissive `CC-BY-2.0` / `CC0-1.0` / `PDM-1.0` licenses recorded in `attribution_ledger.csv`).
 - **Third-Party Components**: See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md). Native **NVIDIA SOMA-X** (`Apache 2.0`) and **MakeHuman Eyeballs** (`CC0 1.0`) both allow commercial and non-commercial creative works (include the Apache 2.0 attribution when redistributing SOMA-X mesh geometry).
 
 ## Acknowledgements
 
-Many thanks to the 1,671 photographers who contributed to dataset `v0.1` (`ffhqcc_v0.1`) by entering their work into the Public Domain (`CC0-1.0`, `PDM-1.0`) and Creative Commons Attribution (`CC-BY`) domains — see the complete author credits in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) and dataset/code release history in [CHANGELOG.md](CHANGELOG.md). If you like this software / have found it useful in your own projects, please contribute to my work and causes I care about through:
+Many thanks to the 1,671 photographers who contributed to dataset `v0.1` ([`kilmoretrout/ffhq_cc`](https://huggingface.co/datasets/kilmoretrout/ffhq_cc)) by entering their work into the Public Domain (`CC0-1.0`, `PDM-1.0`) and Creative Commons Attribution (`CC-BY`) domains — see the complete author credits in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) and dataset/code release history in [CHANGELOG.md](CHANGELOG.md). If you like this software / have found it useful in your own projects, please contribute to my work and causes I care about through:
 
 [BuyMeACoffee](buymeacoffee.com/kilgoretrout)
 
