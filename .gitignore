@@ -1,0 +1,25 @@
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Large model checkpoints, caches & third-party downloaded assets
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.npz
+*.task
+cgs_output/
+weights/
+outputs/
+*.mp4
+*.gif
+
+# Keep small CC0 eye assets and README documentation images
+!assets/makehuman_eyes/**
+!docs/images/**

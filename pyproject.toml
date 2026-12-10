@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "almagan"
+version = "0.1.0"
+description = "3D-aware Canonical Gaussian Splatting Face GAN, AdaIN 1024/2048 Super-Resolution Head, and SOMA-X 2K PBR Head Baker"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "AlmaGAN Contributors" },
+]
+keywords = ["3d-face", "gan", "gaussian-splatting", "super-resolution", "soma-x", "pbr", "character-creator"]
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "torch>=2.1",
+    "scipy>=1.10",
+    "mediapipe>=0.10.14",
+]
+
+[project.optional-dependencies]
+hub = [
+    "huggingface_hub>=0.23",
+    "safetensors>=0.4",
+]
+cv = [
+    "opencv-python>=4.8",
+]
+train = [
+    "opencv-python>=4.8",
+    "huggingface_hub>=0.23",
+    "safetensors>=0.4",
+    "tqdm>=4.66",
+]
+all = [
+    "opencv-python>=4.8",
+    "huggingface_hub>=0.23",
+    "safetensors>=0.4",
+    "tqdm>=4.66",
+]
+
+[project.scripts]
+almagan-vis = "almagan.visualize:main"
+
+[tool.setuptools]
+packages = ["almagan", "training"]
