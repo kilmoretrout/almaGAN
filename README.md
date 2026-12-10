@@ -99,33 +99,22 @@ python training/train_cgs_gan.py \
     --epochs 500
 ```
 
-### Stage 2: AdaIN Super-Resolution Head (512 → 1024 or 2048) from Frozen CGS-GAN
-- **512 → 1024 on a single 24 GB GPU (RTX 3090)**:
-  ```bash
-  python training/train_sr_head.py \
-      --cgs_ckpt cgs_output/cgs_checkpoint_pose_expr.pt \
-      --data_dir ./datasets/ffhq_cc \
-      --target_res 1024 \
-      --batch_size 2 --grad_accum 4 --grad_checkpoint \
-      --epochs 40
-  ```
-- **512 → 2048 on a single 24 GB GPU (RTX 3090)**:
-  ```bash
-  python training/train_sr_head.py \
-      --cgs_ckpt cgs_output/cgs_checkpoint_pose_expr.pt \
-      --data_dir /path/to/hr_faces_2048 \
-      --target_res 2048 \
-      --base_ch 48 --batch_size 2 --grad_accum 4 --grad_checkpoint \
-      --epochs 40
-  ```
+### Stage 2: AdaIN Super-Resolution Head (512 → 1024) from Frozen CGS-GAN
+Trains on a single 24 GB GPU (RTX 3090):
+```bash
+python training/train_sr_head.py \
+    --cgs_ckpt cgs_output/cgs_checkpoint_pose_expr.pt \
+    --data_dir ./datasets/ffhq_cc \
+    --target_res 1024 \
+    --batch_size 2 --grad_accum 4 --grad_checkpoint \
+    --epochs 40
+```
 
 ### Exporting Lean Inference Weights for Release
 Strip discriminators and optimizer states before uploading to Hugging Face Hub (cuts checkpoint size by ~10×):
 ```bash
 python scripts/export_inference_weights.py --in_dir cgs_output --out_dir cgs_output/release_weights --fp16
 ```
-
----
 
 ---
 
