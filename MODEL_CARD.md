@@ -1,4 +1,25 @@
+---
+license: other
+license_name: almagan-openrail-m-sa
+license_link: LICENSE
+library_name: pytorch
+datasets:
+  - kilmoretrout/ffhq_cc
+tags:
+  - 3d-face
+  - gaussian-splatting
+  - gan
+  - super-resolution
+  - soma-x
+  - pbr
+  - character-creation
+---
+
 # Model Card: AlmaGAN (CGS-GAN + AdaIN 1024 SR Head)
+
+- **Code Repository**: [https://github.com/kilmoretrout/almaGAN](https://github.com/kilmoretrout/almaGAN)
+- **Training Dataset**: [`kilmoretrout/ffhq_cc`](https://huggingface.co/datasets/kilmoretrout/ffhq_cc) (`CC BY-SA 4.0` compilation & pose annotations)
+- **License**: [AlmaGAN OpenRAIL-M / OpenRAIL-S ShareAlike License v1.0](LICENSE) *(generated creative Outputs are free of ShareAlike; modified/fine-tuned Software & Model Derivatives are ShareAlike; Attachment A bans surveillance & facial recognition)*
 
 ## Model Overview
 

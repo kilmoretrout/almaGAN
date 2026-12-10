@@ -44,7 +44,7 @@
 
 ### 1. Install
 ```bash
-git clone https://github.com/<your-org>/almaGAN.git
+git clone https://github.com/kilmoretrout/almaGAN.git
 cd almaGAN
 pip install -e ".[all]"
 ```
@@ -52,8 +52,8 @@ pip install -e ".[all]"
 ### 2. Download Required Assets & Pretrained Weights
 ```bash
 # Downloads MediaPipe face_landmarker.task (Apache 2.0) + NVIDIA SOMA_neutral.npz (Apache 2.0)
-# and AlmaGAN weights from Hugging Face Hub (after accepting the OpenRAIL-M license terms)
-python scripts/download_assets.py --hf_repo <your-org>/almaGAN-weights
+# and AlmaGAN weights from Hugging Face Hub (kilmoretrout/almaGAN-weights)
+python scripts/download_assets.py --hf_repo kilmoretrout/almaGAN-weights
 ```
 *(Or place `cgs_checkpoint_pose_expr.pt` and `cgs_sr_head_1024.pt` manually into `cgs_output/`.)*
 

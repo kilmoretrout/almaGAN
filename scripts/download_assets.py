@@ -8,7 +8,7 @@ One-command asset & weight downloader for AlmaGAN:
 
 Usage:
     python scripts/download_assets.py
-    python scripts/download_assets.py --hf_repo <your-org>/almaGAN-weights
+    python scripts/download_assets.py --hf_repo kilmoretrout/almaGAN-weights
 """
 
 from __future__ import annotations
